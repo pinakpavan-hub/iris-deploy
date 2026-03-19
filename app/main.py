@@ -32,6 +32,10 @@ class PredictionOutput(BaseModel):
     confidence: float
  
 # ── Endpoints ─────────────────────────────────────
+@app.get("/")
+def home():
+    return {"message": "Iris API is running 🚀"}
+
 @app.get('/health')
 def health_check():
     return {'status': 'healthy', 'model': 'iris_classifier_v1'}
